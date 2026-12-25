@@ -68,7 +68,7 @@
       listeners.forEach((fn) => { try { fn(); } catch (e) { console.error(e); } });
     };
     window.dash = {
-      colors: ['#2a78d6', '#e0703a', '#3f9e5a', '#c94a8a', '#8a63d2', '#c9a227', '#2aa3a3', '#7a7a7a'],
+      colors: ['#2a78d6', '#e0703a', '#3f9e5a', '#c94a8a', '#8a63d2', '#c9a227', '#2aa3a3', '#7a7a7a', '#8a4b2a'],
       data: (id) => (id === 'news' ? { status: state.status, data: state.data, message: state.message } : results[id] || { status: state.status, data: [] }),
       onData: (fn) => { listeners.push(fn); try { fn(); } catch (e) { console.error(e); } },
       calc: (id, c) => { calcs[id] = c; },

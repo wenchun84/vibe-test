@@ -2,7 +2,7 @@
 
 Dashboard: https://claude.ai/artifact/K2K3VGmSuknBGFqps6N8Nw
 
-- `scrape_news.py` — 抓取 ETtoday、聯合新聞、聯合新聞網即時、LINE TODAY、三立、TVBS、中時的即時標題，輸出 `news.json`（每家最多 25 則）。
+- `scrape_news.py` — 抓取 ETtoday、聯合新聞、聯合新聞網即時、LINE TODAY、三立、TVBS、中時、中央社、公視的即時標題，輸出 `news.json`（每家最多 25 則）。
   `python3 news-dashboard/scrape_news.py /path/to/news.json`
 - `index.html` — Dashboard 頁面原始碼（存在 artifact 的 `files/index.html`）。
 

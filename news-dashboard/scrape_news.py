@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch latest headlines from 7 Taiwanese news sources -> news.json (rows).
+"""Fetch latest headlines from 9 Taiwanese news sources -> news.json (rows).
 
 Usage: scrape_news.py OUT.json [PREVIOUS.json]
 With PREVIOUS, rows from earlier runs are merged in (deduped by url) and the
@@ -190,7 +190,37 @@ def chinatimes():
     return out
 
 
-SOURCES = [ettoday, udn_index, udn_break, line_today, setn, tvbs, chinatimes]
+CNA_CATS = {"aipl": "政治", "aopl": "國際", "acn": "兩岸", "afe": "產經", "ait": "科技", "ahel": "生活",
+            "asoc": "社會", "aloc": "地方", "acul": "文化", "aspt": "運動", "amov": "娛樂"}
+
+
+def cna():
+    s = get("https://www.cna.com.tw/list/aall.aspx")
+    m = re.search(r'<ul[^>]*id="jsMainList"[^>]*>(.*?)</ul>', s, re.S)
+    out = []
+    for blk in re.findall(r"<li>(.*?)</li>", m.group(1), re.S):
+        a = re.search(r'<a href="(?:https://www\.cna\.com\.tw)?(/news/([a-z]+)/\d+\.aspx)', blk)
+        t = re.search(r"<h2>(.*?)</h2>", blk, re.S)
+        d = re.search(r'<time[^>]*datetime="([^"]+)"', blk)
+        if a and t:
+            dt = datetime.fromisoformat(d.group(1)) if d else None
+            out.append(row("中央社", t.group(1), "https://www.cna.com.tw" + a.group(1), dt, CNA_CATS.get(a.group(2), "")))
+    return out
+
+
+def pts():
+    s = get("https://news.pts.org.tw/xml/newsfeed.xml")
+    out = []
+    for it in re.findall(r"<entry>(.*?)</entry>", s, re.S):
+        t = re.search(r"<title>\s*(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?\s*</title>", it, re.S)
+        l = re.search(r'<link[^>]*href="([^"]+)"', it)
+        d = re.search(r"<updated>(.*?)</updated>", it)
+        if t and l:
+            out.append(row("公視新聞網", t.group(1), l.group(1), datetime.fromisoformat(d.group(1).strip()) if d else None))
+    return out
+
+
+SOURCES = [ettoday, udn_index, udn_break, line_today, setn, tvbs, chinatimes, cna, pts]
 
 if __name__ == "__main__":
     rows, status = [], []
