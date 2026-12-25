@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>丸子頭分身辦公室</title>
+<meta name="claude:search" content="A cosy animated 3D office where nine clones of one bun-haired, glasses-wearing cartoon character work, hold meetings and take breaks alongside two cats. The user hands a job to a clone, Claude does it, and the result appears in a side panel to tick off; reminders can go to Google Calendar. Also called 丸子頭分身辦公室, avatar office, AI staff office or virtual team.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+</head>
+<body>
+<main id="stage" aria-label="3D 辦公室">
+  <div class="overlay"></div>
+  <header>
+    <h1>丸子頭分身辦公室</h1>
+    <div class="seg" id="modes" role="group" aria-label="辦公室狀態">
+      <button data-m="auto" aria-pressed="true">自動</button><button data-m="work" aria-pressed="false">上工</button><button data-m="meet" aria-pressed="false">開會</button><button data-m="rest" aria-pressed="false">休息</button>
+    </div>
+  </header>
+  <p id="load">分身們正在走進辦公室…</p>
+  <footer>
+    <button id="night">切換夜晚</button>
+    <button id="home">鏡頭歸位</button>
+    <button id="zin" aria-label="拉近">＋</button><button id="zout" aria-label="拉遠">－</button>
+    <button id="report" hidden>請大家報告進度</button>
+    <button id="news" hidden>聊聊今天的新聞</button>
+    <claude-share></claude-share>
+  </footer>
+</main>
+<aside>
+  <section id="who">
+    <canvas id="pic" width="240" height="240" aria-hidden="true"></canvas>
+    <div>
+      <label class="sr" for="name">分身名字</label><input id="name" maxlength="8" autocomplete="off">
+      <p id="role"></p>
+    </div>
+    <details><summary>調整工作內容</summary>
+      <label class="sr" for="duty">工作內容</label><textarea id="duty" rows="3" maxlength="300"></textarea>
+      <button id="dutyReset" class="plain">恢復原本設定</button>
+    </details>
+  </section>
+  <form id="ask">
+    <label for="job" id="askTitle">交辦工作</label>
+    <textarea id="job" rows="3" maxlength="6000"></textarea>
+    <div class="row"><button class="go" id="send">交辦</button><button type="button" id="idea" class="plain">給我一個範例</button></div>
+    <p id="note" role="status"></p>
+  </form>
+  <nav id="team" aria-label="員工"></nav>
+  <section id="log">
+    <div class="row head"><h2 id="logTitle">工作清單</h2><button id="scope" class="plain" aria-pressed="false">只看這位</button></div>
+    <label class="check"><input type="checkbox" id="autoCal"><span>有時間的提醒，自動加進我的 Google 行事曆</span></label>
+    <div id="minutes" hidden></div>
+    <ul id="tasks"></ul>
+    <p id="empty">還沒有交辦事項。在上面寫一句話，丟給任何一位分身就可以。</p>
+  </section>
+</aside>
+<script type="module" src="app.js"></script>
+</body>
+</html>

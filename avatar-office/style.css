@@ -1,0 +1,60 @@
+:root{--ground:#f4a08f;--ink:#26344a;--panel:#fff8ec;--card:#fff;--line:#ecd9c0;--soft:#fbe9cd;--go:#26344a;--goInk:#fff8ec;--sub:#6a5a4e;--sun:#f6bf45;color-scheme:light}
+:root[data-night]{--ground:#3a3560;--ink:#f8eedd;--panel:#2a2748;--card:#363259;--line:#4c4776;--soft:#443f6d;--go:#f4a08f;--goInk:#2a2748;--sub:#c9c0dc;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;display:grid;grid-template-columns:minmax(0,1fr) 372px;background:var(--ground);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;transition:background .5s}
+h1,h2,.tag,#name,nav b,.seg button{font-family:Huninn,"PingFang TC","Microsoft JhengHei",sans-serif;font-weight:400}
+main{position:relative;overflow:hidden;height:100dvh}
+main canvas{position:absolute;inset:0;touch-action:none;cursor:grab}
+main header,main footer{position:absolute;left:0;right:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:16px 20px;pointer-events:none}
+main header>*,main footer>*{pointer-events:auto}
+header{top:0;justify-content:space-between}footer{bottom:0}
+h1{margin:0;font-size:32px;line-height:1.1}
+#load{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:24px;text-align:center;pointer-events:none}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:0 16px;border:0;border-radius:22px;background:var(--panel);cursor:pointer}
+button:hover{background:var(--soft)}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.seg{display:flex;background:var(--panel);border-radius:22px}.seg button{background:none;padding:0 18px;font-size:17px}
+.seg [aria-pressed=true]{background:var(--go);color:var(--goInk)}
+#report,#news{background:var(--sun);color:#26344a}
+.overlay{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}.overlay+header{z-index:2}footer{z-index:2}
+.tag{position:absolute;left:0;top:0;min-height:0;padding:1px 9px 2px 7px;border-radius:12px;background:#fff8ec;color:#26344a;font-size:14px;line-height:1.45;white-space:nowrap;pointer-events:auto}
+.tag::before{content:"";display:inline-block;width:9px;height:9px;margin-right:5px;border-radius:50%;background:var(--c)}
+.tag.on{background:#26344a;color:#fff8ec}.tag.busy::before{animation:pulse .7s infinite alternate}
+@keyframes pulse{to{transform:scale(1.7)}}
+.bubble{position:absolute;left:0;top:0;z-index:3;width:max-content;max-width:230px;padding:8px 12px;border-radius:16px 16px 16px 4px;background:#fff;color:#26344a;font-size:14px;line-height:1.45;box-shadow:0 4px 14px #0003}
+.bubble.cat{background:var(--sun)}
+aside{height:100dvh;overflow-y:auto;background:var(--panel);padding:20px;display:flex;flex-direction:column;gap:18px}
+aside>*{flex:none}
+#who{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 14px;align-items:center}
+#pic{width:104px;height:104px;border-radius:24px;background:var(--c)}
+#name{width:100%;height:44px;padding:0;border:0;border-bottom:2px dashed var(--line);background:none;font-size:28px;border-radius:0}
+#role{margin:4px 0 0;color:var(--sub);font-size:15px;line-height:1.45}
+details{grid-column:1/-1}summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--sub);font-size:14px}
+textarea{display:block;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card);resize:vertical}
+#ask{display:grid;gap:8px;padding:16px;border-radius:22px;background:var(--soft)}
+#ask label{font-family:Huninn,"PingFang TC",sans-serif;font-size:19px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.go{background:var(--go);color:var(--goInk);padding:0 26px}.go:hover{background:var(--go);filter:brightness(1.12)}
+.plain{background:none;padding:0 10px;color:var(--sub);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+#note{margin:0;font-size:14px;color:var(--sub)}#note:empty{display:none}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+nav button{position:relative;display:grid;justify-items:center;padding:8px 4px;border-radius:18px;background:none;line-height:1.3}
+nav button[aria-pressed=true]{background:var(--soft)}
+nav canvas{width:60px;height:60px;border-radius:50%;background:var(--c)}nav b{font-size:16px}nav small{font-size:13px;color:var(--sub)}
+nav i{position:absolute;top:4px;right:16px;min-width:22px;padding:0 6px;border-radius:11px;background:var(--go);color:var(--goInk);font:13px/22px sans-serif}
+.head{justify-content:space-between}h2{margin:0;font-size:22px}
+.check{display:flex;gap:10px;align-items:center;min-height:44px;font-size:14px;color:var(--sub);cursor:pointer}
+input[type=checkbox]{flex:none;width:22px;height:22px;margin:0;accent-color:#e67566}
+#tasks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+#tasks li,#minutes{padding:12px 14px;border-radius:18px;background:var(--card);border:1px solid var(--line);overflow-wrap:anywhere}
+#minutes{margin-bottom:10px}#minutes p{margin:4px 0;font-size:15px}
+li .top{display:flex;gap:10px;align-items:flex-start}li .top input{margin-top:2px}li .top div{flex:1}
+li .t{display:block}li.ok .t{text-decoration:line-through;color:var(--sub)}li .meta{display:block;font-size:13px;color:var(--sub)}
+li .out{margin:8px 0 0;white-space:pre-wrap;font-size:15px;max-height:340px;overflow:auto}
+li .due{margin-top:8px;padding:8px 12px;border-radius:12px;background:var(--soft);font-size:14px}
+li .row button,li .row a{font-size:14px}a{color:inherit}
+.src{display:grid;gap:2px;margin-top:6px;font-size:13px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:860px){html,body{height:auto}body{display:block;background:var(--panel)}main{height:62dvh;min-height:400px;background:var(--ground)}aside{height:auto}main header,main footer{padding:12px}h1{font-size:24px}.seg button{padding:0 13px}main footer button{padding:0 12px;font-size:14px}.tag:not(.on){width:18px;height:18px;padding:4px;font-size:0;line-height:0}.tag:not(.on)::before{width:10px;height:10px;margin:0}.bubble{max-width:180px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
